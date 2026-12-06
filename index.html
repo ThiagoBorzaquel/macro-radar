@@ -8,14 +8,14 @@
 <meta name="keywords" content="economia global, Ibovespa, S&P 500, dólar, Selic, notícias econômicas, mercados">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b1220">
-<link rel="canonical" href="https://ThiagoBorzaquel.github.io/macro-radar/">
+<link rel="canonical" href="https://thiagoborzaquel.github.io/macro-radar/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Macro Radar — Economia global em tempo real">
 <meta property="og:description" content="Índices, câmbio, commodities e notícias. EUA, Brasil, Europa e Ásia.">
-<meta property="og:url" content="https://ThiagoBorzaquel.github.io/macro-radar/">
+<meta property="og:url" content="https://thiagoborzaquel.github.io/macro-radar/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Macro Radar","url":"https://ThiagoBorzaquel.github.io/macro-radar/","inLanguage":"pt-BR","description":"Agregador de índices e notícias da economia global com dados públicos."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Macro Radar","url":"https://thiagoborzaquel.github.io/macro-radar/","inLanguage":"pt-BR","description":"Agregador de índices e notícias da economia global com dados públicos."}</script>
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--tx:#0f1a2b;--mu:#5b6b82;--bd:#dde3ec;--up:#0a8f4e;--dn:#d62f3f;--ac:#1d5fd6}
 :root[data-theme=dark]{--bg:#0b1220;--card:#111b2e;--tx:#e8eef9;--mu:#8fa0ba;--bd:#22304a;--up:#2ed17f;--dn:#ff5d6c;--ac:#6ea2ff}
@@ -64,9 +64,10 @@ footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
   <aside><h2 id="macro-heading">Brasil · Banco Central</h2><div class="mac" id="mc"></div><h2 id="about-heading">Sobre</h2>
    <p class="st" id="about-copy">Cotações: Yahoo Finance (gráfico público, pode ter atraso de ~15 min). Macro: API SGS do Banco Central do Brasil. Notícias: RSS públicos (BBC, CNBC, G1, InfoMoney, Google News). Os links levam à fonte original. Conteúdo informativo, não é recomendação de investimento.</p></aside>
  </div>
+ <p id="source-status" class="st" role="status" aria-live="polite" hidden></p>
  <noscript id="noscript">Ative o JavaScript para ver os dados de mercado.</noscript>
 </main>
-<footer class="w" id="footer">© Macro Radar · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.</footer>
+<footer class="w" id="footer">© Macro Radar · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade. <a href="politica-de-privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a> · <a href="aviso-legal.html">Aviso legal</a></footer>
 <button class="to-top" id="top-button" type="button" aria-label="Voltar ao topo" title="Voltar ao topo" aria-hidden="true" tabindex="-1"><span aria-hidden="true">↑</span></button>
 <script>
 const REGIONS=["todos","fav","eua","brasil","europa","asia","mundo"];
@@ -83,8 +84,11 @@ const TEXT={
   macro:"Brasil · Banco Central",about:"Sobre",
   aboutCopy:"Cotações: Yahoo Finance (gráfico público, pode ter atraso de ~15 min). Macro: API SGS do Banco Central do Brasil. Notícias: RSS públicos (BBC, CNBC, G1, InfoMoney, Google News). Os links levam à fonte original. Conteúdo informativo, não é recomendação de investimento.",
   noData:"Sem dados nesta seção.",unavailable:"Indisponível.",noNews:"Nenhuma notícia encontrada.",
+  sourceOffline:name=>`Fonte ${name} fora do ar.`,
+  sourcePartial:name=>`Fonte ${name} parcialmente indisponível.`,
+  sourceStale:name=>`Último dado bom mantido para ${name}.`,
   favorite:"Favoritar",noscript:"Ative o JavaScript para ver os dados de mercado.",
-  footer:"© Macro Radar · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.",
+  footer:'© Macro Radar · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade. <a href="politica-de-privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a> · <a href="aviso-legal.html">Aviso legal</a>',
   ageNow:"agora",minute:"min",hour:"h",day:"d"
  },
  en:{
@@ -99,8 +103,11 @@ const TEXT={
   macro:"Brazil · Central Bank",about:"About",
   aboutCopy:"Quotes: Yahoo Finance (public chart, may be delayed by ~15 min). Macro data: SGS API from the Central Bank of Brazil. News: public RSS feeds (BBC, CNBC, G1, InfoMoney, Google News). Links lead to the original source. For informational purposes only; not investment advice.",
   noData:"No data in this section.",unavailable:"Unavailable.",noNews:"No news found.",
+  sourceOffline:name=>`Source ${name} is unavailable.`,
+  sourcePartial:name=>`Source ${name} is partially unavailable.`,
+  sourceStale:name=>`Last good data retained for ${name}.`,
   favorite:"Add to favorites",noscript:"Enable JavaScript to view market data.",
-  footer:"© Macro Radar · Public third-party data; accuracy or availability is not guaranteed.",
+  footer:'© Macro Radar · Public third-party data; accuracy or availability is not guaranteed. <a href="politica-de-privacidade.html">Privacy</a> · <a href="termos.html">Terms</a> · <a href="aviso-legal.html">Legal notice</a>',
   ageNow:"now",minute:"min",hour:"h",day:"d"
  }
 };
@@ -127,7 +134,7 @@ function applyLanguage(){
  $("markets-heading").textContent=T.markets;$("news-heading").textContent=T.news;
  $("q").placeholder=T.search;$("q").setAttribute("aria-label",T.searchLabel);
  $("macro-heading").textContent=T.macro;$("about-heading").textContent=T.about;
- $("about-copy").textContent=T.aboutCopy;$("noscript").textContent=T.noscript;$("footer").textContent=T.footer;
+ $("about-copy").textContent=T.aboutCopy;$("noscript").textContent=T.noscript;$("footer").innerHTML=T.footer;
  document.querySelectorAll("[data-lang]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.lang===lang?"true":"false"));
  nav();render();
  if(loading)$("st").textContent=T.updating;
@@ -145,6 +152,52 @@ function render(){
  const ns=(D.news||[]).filter(n=>(reg=="todos"||reg=="fav"||n.region==reg||(reg=="mundo"&&n.region=="mundo"))&&(!s||n.title.toLowerCase().includes(s))).slice(0,60);
  const R=TEXT[lang].regions;
  $("nw").innerHTML=ns.map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}<div class="meta"><span class="tag">${R[n.region].replace(/^\S+ /,"")}</span>${esc(n.source)} · ${ago(n.ts)}</div></a>`).join("")||`<p class="st" style="padding:14px">${TEXT[lang].noNews}</p>`;
+ renderSourceStatus(D.sources||[]);
+}
+function keepPreviousData(data,previous){
+ if(!previous)return data;
+ let retained=false;
+ const failedItems=new Set((data.sources||[]).flatMap(source=>source.failed_items||[]));
+ const mergeItems=(key,identity)=>{
+  const items=new Map((data[key]||[]).map(item=>[item[identity],item]));
+  for(const item of previous[key]||[]){
+   if(failedItems.has(item[identity])){
+    items.set(item[identity],item);retained=true;
+   }
+  }
+  data[key]=Array.from(items.values());
+ };
+ mergeItems("quotes","sym");
+ mergeItems("macro","name");
+ const failedFeeds=new Set((data.sources||[]).flatMap(source=>source.failed_items||[]));
+ const news=data.news||[],titles=new Set(news.map(item=>item.title.toLowerCase().slice(0,60)));
+ for(const item of previous.news||[]){
+  if(failedFeeds.has(item.source)&&!titles.has(item.title.toLowerCase().slice(0,60))){
+   news.push(item);titles.add(item.title.toLowerCase().slice(0,60));retained=true;
+  }
+ }
+ data.news=news;
+ if(retained)data.updated=previous.updated;
+ for(const source of data.sources||[]){
+  if(source.failed_items&&source.failed_items.some(item=>failedItems.has(item))){
+   const hasPrevious=(previous.quotes||[]).some(item=>source.failed_items.includes(item.sym))
+    ||(previous.macro||[]).some(item=>source.failed_items.includes(item.name))
+    ||(previous.news||[]).some(item=>source.failed_items.includes(item.source));
+   if(hasPrevious)source.stale=true;
+  }
+ }
+ return data;
+}
+function renderSourceStatus(sources){
+ const messages=[];
+ for(const source of sources){
+  if(source.status==="error")messages.push(TEXT[lang].sourceOffline(source.name));
+  else if(source.status==="degraded")messages.push(TEXT[lang].sourcePartial(source.name));
+  if(source.stale)messages.push(TEXT[lang].sourceStale(source.name));
+ }
+ const status=$("source-status");
+ status.textContent=messages.join(" ");
+ status.hidden=messages.length===0;
 }
 function updateStatus(){
  if(!D)return;const m=Math.round((Date.now()-new Date(D.updated))/6e4);
@@ -156,12 +209,18 @@ async function load(){
  try{
   const isStaticData=DATA_URL.endsWith(".json");
   const r=await fetch(isStaticData?DATA_URL+"?t="+Date.now():DATA_URL,{cache:isStaticData?"no-store":"default"});
-  if(!r.ok)throw new Error(`HTTP ${r.status}`);
+  if(!r.ok){
+   const errorData=await r.json().catch(()=>null);
+   const error=new Error(`HTTP ${r.status}`);
+   error.sources=errorData&&Array.isArray(errorData.sources)?errorData.sources:[];
+   throw error;
+  }
   const data=await r.json();
   if(!data||!Array.isArray(data.quotes)||!Array.isArray(data.macro)||!Array.isArray(data.news))throw new Error("Formato de dados inválido");
-  D=data;render();
+  D=keepPreviousData(data,D);render();
  }catch(e){
   loadError=true;console.error("Falha ao atualizar os dados.",e);$("st").textContent=TEXT[lang].loadError;
+  if(e.sources)renderSourceStatus(e.sources);
  }finally{
   loading=false;left=INT;
   if(!loadError)updateStatus();

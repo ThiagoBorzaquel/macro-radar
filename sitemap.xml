@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ThiagoBorzaquel.github.io/macro-radar/</loc><lastmod>2026-11-19</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ThiagoBorzaquel.github.io/macro-radar/#eua</loc><changefreq>always</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ThiagoBorzaquel.github.io/macro-radar/#brasil</loc><changefreq>always</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ThiagoBorzaquel.github.io/macro-radar/#europa</loc><changefreq>always</changefreq><priority>0.6</priority></url>
-  <url><loc>https://ThiagoBorzaquel.github.io/macro-radar/#asia</loc><changefreq>always</changefreq><priority>0.6</priority></url>
+  <url><loc>https://thiagoborzaquel.github.io/macro-radar/</loc><lastmod>2026-12-06</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://thiagoborzaquel.github.io/macro-radar/politica-de-privacidade.html</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://thiagoborzaquel.github.io/macro-radar/termos.html</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://thiagoborzaquel.github.io/macro-radar/aviso-legal.html</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

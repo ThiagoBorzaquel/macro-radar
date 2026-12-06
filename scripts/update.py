@@ -59,21 +59,51 @@ def feed(f):
             except Exception: continue
             if t and l: out.append(dict(title=t, url=l, source=src, region=region, ts=d.isoformat()))
     except Exception as e:
-        print("erro feed", src, e)
+        print("erro feed", src, e); return None
     return out[:25]
 
 def collect_data():
     with ThreadPoolExecutor(12) as ex:
-        quotes = [q for q in ex.map(quote, QUOTES) if q]
-        macro = [m for m in ex.map(bcb, BCB) if m]
-        news, seen = [], set()
-        for lst in ex.map(feed, FEEDS):
-            for n in lst:
-                k = n["title"].lower()[:60]
-                if k not in seen: seen.add(k); news.append(n)
+        quote_results = list(ex.map(quote, QUOTES))
+        macro_results = list(ex.map(bcb, BCB))
+        feed_results = list(ex.map(feed, FEEDS))
+
+    quotes = [q for q in quote_results if q]
+    macro = [m for m in macro_results if m]
+    sources = [
+        {
+            "name": "Yahoo Finance",
+            "status": "ok" if len(quotes) == len(QUOTES) else "degraded" if quotes else "error",
+            "available": len(quotes),
+            "total": len(QUOTES),
+            "failed_items": [spec[0] for spec, result in zip(QUOTES, quote_results) if result is None],
+        },
+        {
+            "name": "Banco Central do Brasil (SGS)",
+            "status": "ok" if len(macro) == len(BCB) else "degraded" if macro else "error",
+            "available": len(macro),
+            "total": len(BCB),
+            "failed_items": [spec[1] for spec, result in zip(BCB, macro_results) if result is None],
+        },
+    ]
+    news, seen = [], set()
+    for spec, items in zip(FEEDS, feed_results):
+        url, source, _ = spec
+        sources.append({
+            "name": source,
+            "status": "error" if items is None else "ok",
+            "available": 0 if items is None else 1,
+            "total": 1,
+            "failed_items": [source] if items is None else [],
+        })
+        for n in items or []:
+            k = n["title"].lower()[:60]
+            if k not in seen:
+                seen.add(k)
+                news.append(n)
     news.sort(key=lambda n: n["ts"], reverse=True)
     return dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(), quotes=quotes,
-                macro=macro, news=news[:150])
+                macro=macro, news=news[:150], sources=sources)
 
 def main():
     data = collect_data()

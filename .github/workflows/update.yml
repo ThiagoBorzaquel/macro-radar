@@ -20,6 +20,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp sitemap.xml robots.txt _site/
+          cp politica-de-privacidade.html termos.html aviso-legal.html _site/
           cp data/data.json "_site/data/data-${DATA_VERSION}.json"
           sed "s|data/data.json|data/data-${DATA_VERSION}.json|g" index.html > _site/index.html
       - uses: actions/upload-pages-artifact@v3
